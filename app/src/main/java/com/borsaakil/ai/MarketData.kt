@@ -30,7 +30,8 @@ object TwelveDataClient {
             requestMethod = "GET"
             connectTimeout = 15000
             readTimeout = 20000
-            setRequestProperty("Accept", "application/json")\n            setRequestProperty("Authorization", "apikey $apiKey")
+            setRequestProperty("Accept", "application/json")
+            setRequestProperty("Authorization", "apikey $apiKey")
         }
         try {
             val code = connection.responseCode
