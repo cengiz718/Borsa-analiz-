@@ -25,12 +25,12 @@ object TwelveDataClient {
     fun fetchAll(apiKey: String): List<MarketQuote> {
         require(apiKey.isNotBlank()) { "Twelve Data API anahtarı girilmedi." }
         val encodedSymbols = URLEncoder.encode(symbols.joinToString(","), "UTF-8")
-        val url = URL("https://api.twelvedata.com/quote?symbol=$encodedSymbols&apikey=${URLEncoder.encode(apiKey, "UTF-8")}")
+        val url = URL("https://api.twelvedata.com/quote?symbol=$encodedSymbols")
         val connection = (url.openConnection() as HttpURLConnection).apply {
             requestMethod = "GET"
             connectTimeout = 15000
             readTimeout = 20000
-            setRequestProperty("Accept", "application/json")
+            setRequestProperty("Accept", "application/json")\n            setRequestProperty("Authorization", "apikey $apiKey")
         }
         try {
             val code = connection.responseCode
